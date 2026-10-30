@@ -1,5 +1,6 @@
 import './style.css';
 import { startEmbers } from './embers';
+import { currentZone, initDossier, initReel, initShots, initStageParallax, initTimecodes, updateKinetic } from './showcase';
 
 const root = document.documentElement;
 const body = document.body;
@@ -101,18 +102,97 @@ document.querySelectorAll<SVGSVGElement>('.step-tally .tally').forEach((svg, i) 
   svg.dataset['count'] = String(i + 1);
 });
 
+/* ───────── Text decode (eyebrows read like a corrupted file being restored) ───────── */
+const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&@$▓▒░';
+function scramble(el: HTMLElement) {
+  const text = el.dataset['text'] ?? el.textContent ?? '';
+  el.dataset['text'] = text;
+  if (reducedMotion.matches) return;
+  const start = performance.now();
+  const duration = 260 + text.length * 28;
+  el.classList.add('scrambling');
+  const frame = (now: number) => {
+    const progress = Math.min(1, (now - start) / duration);
+    const solved = Math.floor(progress * text.length);
+    el.textContent = text.slice(0, solved) + [...text.slice(solved)]
+      .map((ch) => (ch === ' ' || ch === '·' ? ch : GLYPHS[Math.floor(Math.random() * GLYPHS.length)]))
+      .join('');
+    if (progress < 1) requestAnimationFrame(frame);
+    else el.classList.remove('scrambling');
+  };
+  requestAnimationFrame(frame);
+}
+
+// Counters roll through random digits before settling on their real value.
+function rollCount(el: HTMLElement) {
+  const target = el.dataset['roll'] ?? el.textContent ?? '';
+  if (reducedMotion.matches) return;
+  let ticks = 0;
+  const timer = window.setInterval(() => {
+    el.textContent = String(Math.floor(Math.random() * 100));
+    if (++ticks > 14) { window.clearInterval(timer); el.textContent = target; }
+  }, 55);
+}
+
 /* ───────── Scroll reveals & round progression ───────── */
 const revealObserver = new IntersectionObserver((entries) => {
   for (const entry of entries) {
     if (!entry.isIntersecting) continue;
     const el = entry.target as HTMLElement;
     el.classList.add('in');
+    el.querySelectorAll<HTMLElement>('[data-scramble]').forEach(scramble);
+    el.querySelectorAll<HTMLElement>('[data-roll]').forEach(rollCount);
     const tally = el.querySelector<SVGSVGElement>('.step-tally .tally');
     if (tally) window.setTimeout(() => renderTally(tally, Number(tally.dataset['count']), 0), 300 + (parseInt(el.style.getPropertyValue('--d')) || 0));
     revealObserver.unobserve(el);
   }
 }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
 document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+// Shutter reveals start fully clipped, which hides them from IntersectionObserver, so their
+// container is watched instead and opens its direct .clip-reveal children.
+const clipObserver = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    entry.target.querySelectorAll(':scope > .clip-reveal').forEach((el) => el.classList.add('in'));
+    clipObserver.unobserve(entry.target);
+  }
+}, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+new Set([...document.querySelectorAll('.clip-reveal')].map((el) => el.parentElement!)).forEach((parent) => clipObserver.observe(parent));
+afterEntry(() => {
+  document.querySelectorAll<HTMLElement>('.hero [data-scramble]').forEach(scramble);
+  document.querySelectorAll<HTMLElement>('.dossier [data-roll]').forEach(rollCount);
+}, bootDelay + 200);
+
+afterEntry(() => initDossier(scramble, reducedMotion), bootDelay + 3000);
+
+/* ───────── Embers (they turn into falling dust inside Station 33) ───────── */
+const embers = startEmbers(document.querySelector<HTMLCanvasElement>('#embers')!, reducedMotion);
+
+/* ───────── Scroll-driven: blood bar, hero parallax, kinetic type, map zones, active nav ───────── */
+const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('.nav a')];
+const navTargets = navLinks.map((link) => document.querySelector<HTMLElement>(link.hash));
+let scrollFrame = 0;
+function onScroll() {
+  scrollFrame = 0;
+  const y = window.scrollY;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  root.style.setProperty('--progress', String(max > 0 ? Math.min(1, y / max) : 0));
+  if (!reducedMotion.matches) {
+    root.style.setProperty('--scroll', String(Math.min(y, 1200)));
+    updateKinetic();
+  }
+  const zone = currentZone();
+  if (body.dataset['zone'] !== zone) {
+    body.dataset['zone'] = zone;
+    embers.setMode(zone === 'station' ? 'dust' : 'fire');
+  }
+  let current = -1;
+  navTargets.forEach((target, i) => { if (target && target.getBoundingClientRect().top < window.innerHeight * 0.4) current = i; });
+  navLinks.forEach((link, i) => link.classList.toggle('active', i === current));
+}
+window.addEventListener('scroll', () => { if (!scrollFrame) scrollFrame = requestAnimationFrame(onScroll); }, { passive: true });
+window.addEventListener('resize', onScroll, { passive: true });
+onScroll();
 
 const roundObserver = new IntersectionObserver((entries) => {
   for (const entry of entries) {
@@ -136,11 +216,27 @@ function addPoints(amount: number, x: number, y: number, big = false) {
   pointsLayer.append(pop);
   pop.addEventListener('animationend', () => pop.remove());
 }
+// Clicking on empty space "shoots": a bullet hole, a spark and a tiny recoil.
+const mainEl = document.querySelector('main')!;
+function shoot(x: number, y: number) {
+  if (reducedMotion.matches) return;
+  const hole = document.createElement('span');
+  hole.className = 'hole';
+  hole.style.left = `${x}px`;
+  hole.style.top = `${y}px`;
+  hole.style.setProperty('--r', `${Math.round(Math.random() * 360)}deg`);
+  pointsLayer.append(hole);
+  hole.addEventListener('animationend', (event) => { if (event.target === hole) hole.remove(); });
+  mainEl.classList.remove('recoil');
+  void mainEl.offsetWidth;
+  mainEl.classList.add('recoil');
+}
 document.addEventListener('click', (event) => {
   const target = event.target as HTMLElement;
-  if (target.closest('input, label, #beta-form, footer')) return;
+  if (target.closest('input, label, #beta-form, footer, dialog')) return;
   const bonus = target.closest<HTMLElement>('[data-points]');
   addPoints(bonus ? Number(bonus.dataset['points']) : 10, event.clientX, event.clientY);
+  if (!target.closest('a, button')) shoot(event.clientX, event.clientY);
 });
 
 /* ───────── Flashlight & card tilt ───────── */
@@ -161,23 +257,55 @@ if (finePointer.matches && !reducedMotion.matches) {
   }, { passive: true });
   afterEntry(() => body.classList.add('has-pointer'), bootDelay + 800);
 
-  document.querySelectorAll<HTMLElement>('.card').forEach((card) => {
+  document.querySelectorAll<HTMLElement>('.card, .play-card').forEach((card) => {
     card.addEventListener('pointermove', (event) => {
       const rect = card.getBoundingClientRect();
       const px = (event.clientX - rect.left) / rect.width;
       const py = (event.clientY - rect.top) / rect.height;
       card.style.setProperty('--cx', `${px * 100}%`);
       card.style.setProperty('--cy', `${py * 100}%`);
-      card.style.transform = `perspective(800px) rotateX(${(0.5 - py) * 6}deg) rotateY(${(px - 0.5) * 8}deg) translateY(-4px)`;
+      const tilt = card.classList.contains('play-card') ? 0.5 : 1;
+      card.style.transform = `perspective(800px) rotateX(${(0.5 - py) * 6 * tilt}deg) rotateY(${(px - 0.5) * 8 * tilt}deg) translateY(-4px)`;
     });
     card.addEventListener('pointerleave', () => { card.style.transform = ''; });
   });
 }
 
-/* ───────── Embers ───────── */
-startEmbers(document.querySelector<HTMLCanvasElement>('#embers')!, reducedMotion);
+/* ───────── Maps showcase ───────── */
+initShots();
+initTimecodes();
+if (finePointer.matches && !reducedMotion.matches) initStageParallax();
+// A gameplay video, when configured, already fills the background; the reel would sit under it.
+if (!import.meta.env['VITE_BETA_VIDEO_URL']?.trim()) initReel(reducedMotion);
 
-/* ───────── Beta signup ───────── */
+/* ───────── Play links ───────── */
+// The web game lives at zeroed.es (VITE_PLAY_WEB_URL overrides it). Set VITE_PLAY_ANDROID_URL at
+// build time; until it exists, the Android buttons lead to the news signup so nobody hits a dead end.
+const playUrls: Record<string, string | undefined> = {
+  web: import.meta.env['VITE_PLAY_WEB_URL']?.trim() || 'https://zeroed.es',
+  android: import.meta.env['VITE_PLAY_ANDROID_URL']?.trim(),
+};
+document.querySelectorAll<HTMLAnchorElement>('[data-play]').forEach((link) => {
+  const url = playUrls[link.dataset['play'] ?? ''];
+  link.href = url || '#novedades';
+  if (url && /^https?:/.test(url)) link.rel = 'noopener';
+});
+
+// The floating "Jugar ahora" button takes over whenever the hero button is off screen,
+// so playing is always one click away.
+const heroPlay = document.querySelector<HTMLElement>('.cta-hero');
+const playFloat = document.querySelector<HTMLAnchorElement>('.play-float');
+if (heroPlay && playFloat) {
+  new IntersectionObserver(([entry]) => {
+    const show = !entry!.isIntersecting;
+    playFloat.classList.toggle('show', show);
+    // Only one of the two copies is ever in the accessibility tree and tab order.
+    playFloat.setAttribute('aria-hidden', String(!show));
+    playFloat.tabIndex = show ? 0 : -1;
+  }).observe(heroPlay);
+}
+
+/* ───────── News signup ───────── */
 const form = document.querySelector<HTMLFormElement>('#beta-form')!;
 const signup = document.querySelector<HTMLElement>('.signup')!;
 const status = document.getElementById('form-status')!;
@@ -207,14 +335,14 @@ form.addEventListener('submit', (event) => {
       });
       if (!response.ok) {
         setStatus(response.status === 503
-          ? 'Las inscripciones todavía no están abiertas. Vuelve pronto.'
+          ? 'La lista de novedades todavía no está abierta. Vuelve pronto.'
           : 'No hemos podido enviar tu solicitud. Inténtalo de nuevo en unos minutos.', true);
         return;
       }
       const result: { ok?: boolean } = await response.json();
       if (result.ok !== true) throw new Error('Unexpected signup response');
       form.reset();
-      setStatus('¡Solicitud enviada! Te avisaremos por email si eres seleccionado.');
+      setStatus('¡Dentro! Te escribiremos cuando haya novedades de Zeroed.');
       const rect = submit.getBoundingClientRect();
       addPoints(1000, rect.left + rect.width / 2, rect.top, true);
       setRound(5);

@@ -4,21 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#0a0806" />
-  <meta name="description" content="Entra en Burned Mansion. Apúntate a la lista de la beta cerrada de Zeroed, el FPS de supervivencia contra zombis." />
-  <meta property="og:title" content="ZEROED · Beta cerrada" />
-  <meta property="og:description" content="La mansión te espera. Apúntate para tener la oportunidad de probar Zeroed." />
+  <meta name="description" content="Zeroed es un FPS de supervivencia contra zombis por rondas. Dos mapas: Burned Mansion, una mansión devorada por el fuego, y Station 33, una estación de metro soviética abandonada. Juega solo o con un compañero en el navegador o en Android." />
+  <meta property="og:title" content="ZEROED · FPS de supervivencia contra zombis" />
+  <meta property="og:description" content="Una mansión en llamas. Una estación soviética sellada bajo tierra. ¿Cuántas rondas aguantarás? Juega en web y Android." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://zeroed.es/" />
   <meta property="og:image" content="https://zeroed.es/zeroed-icon.png" />
   <link rel="canonical" href="https://zeroed.es/" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <title>Beta cerrada | Zeroed</title>
+  <title>Zeroed | FPS de supervivencia contra zombis</title>
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="is-booting is-gated">
   <div class="backdrop" aria-hidden="true">
     <img id="background-poster" class="background-media" alt="" hidden />
     <video id="background-video" class="background-media" muted loop playsinline preload="none" hidden></video>
+    <div class="reel"></div>
     <div class="fog fog-a"></div>
     <div class="fog fog-b"></div>
     <canvas id="embers"></canvas>
@@ -30,13 +31,14 @@
     <div class="scanlines"></div>
     <div class="round-flash"></div>
   </div>
+  <div class="scroll-blood" aria-hidden="true"><span></span></div>
   <div class="boot" aria-hidden="true">
     <svg class="tally boot-tally" viewBox="0 0 60 120"><path pathLength="1" d="M30 8 C26 40 33 78 28 112" /></svg>
     <p>RONDA 1</p>
   </div>
   <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
     <div class="gate-inner">
-      <p class="eyebrow type"><span class="blink" aria-hidden="true"></span> EXPEDIENTE 115</p>
+      <p class="eyebrow type"><span class="blink" aria-hidden="true"></span> 2 MAPAS · 1 OBJETIVO: SOBREVIVIR</p>
       <h2 id="gate-title" class="gate-title">ZEROED</h2>
       <button id="gate-enter" class="cta" type="button" data-points="100">
         <span class="cta-label">ENTRAR</span>
@@ -45,44 +47,318 @@
     </div>
   </div>
   <div id="points-layer" aria-hidden="true"></div>
+  <a class="play-float" href="https://zeroed.es" data-play="web" data-points="100" aria-hidden="true" tabindex="-1">
+    <span class="live-dot" aria-hidden="true"></span>
+    <span class="play-float-label">JUGAR AHORA</span>
+    <span class="cta-icon" aria-hidden="true">↗</span>
+  </a>
 
   <header class="header">
-    <a class="wordmark" href="/" aria-label="Zeroed, beta cerrada"><span class="glitch" data-text="ZEROED">ZEROED</span></a>
+    <a class="wordmark" href="/" aria-label="Zeroed, inicio"><span class="glitch" data-text="ZEROED">ZEROED</span></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#juego">El juego</a>
+      <a href="#mapas">Mapas</a>
+      <a href="#jugar">Jugar</a>
+      <a href="#novedades">Novedades</a>
+    </nav>
     <div class="hud" aria-hidden="true">
       <div class="hud-round"><small>RONDA</small><svg id="round-tally" class="tally" viewBox="0 0 120 80"></svg></div>
     </div>
-    <span class="edition"><i aria-hidden="true"></i> BETA CERRADA</span>
     <button id="music-toggle" class="music-toggle" type="button" aria-pressed="false" aria-label="Activar música de fondo" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path class="speaker" d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16 9a4.5 4.5 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="mute" d="M16 9l5 6M21 9l-5 6"/></svg>
       <span class="music-label">SONIDO</span>
     </button>
+    <a class="header-play" href="https://zeroed.es" data-play="web" data-points="100">JUGAR</a>
     <audio id="bg-music" src="/audio/ambient.mp3" loop preload="none"></audio>
   </header>
 
   <main>
     <section class="hero" aria-labelledby="hero-title" data-round="1">
       <div class="hero-copy">
-        <p class="eyebrow type"><span class="blink" aria-hidden="true"></span> UN FPS DE SUPERVIVENCIA CONTRA ZOMBIS</p>
+        <p class="eyebrow type"><span class="blink" aria-hidden="true"></span> <span data-scramble>FPS DE SUPERVIVENCIA · ZOMBIS POR RONDAS</span></p>
         <h1 id="hero-title">
-          <span class="line"><span>LA MANSIÓN</span></span>
-          <span class="line"><span>TE <em class="blood">ESPERA.<i class="drip" style="--x: 7%; --h: .24em; --t: 4.2s; --s: 1.1"></i><i class="drip" style="--x: 24%; --h: .08em; --t: 2.4s; --w: .9s; --s: .8"></i><i class="drip" style="--x: 37.5%; --h: .4em; --t: 5.6s; --w: .3s; --s: 1.2"></i><i class="drip" style="--x: 58%; --h: .16em; --t: 3.4s; --w: 1.4s; --s: .9"></i><i class="drip" style="--x: 76%; --h: .2em; --t: 4.6s; --w: .7s"></i><i class="drip" style="--x: 89%; --h: .1em; --t: 2.8s; --w: 1.8s; --s: .8"></i></em></span></span>
+          <span class="line"><span>NO HAY</span></span>
+          <span class="line"><span><em class="blood">SALIDA.<i class="drip" style="--x: 9%; --h: .24em; --t: 4.2s; --s: 1.1"></i><i class="drip" style="--x: 26%; --h: .08em; --t: 2.4s; --w: .9s; --s: .8"></i><i class="drip" style="--x: 41%; --h: .4em; --t: 5.6s; --w: .3s; --s: 1.2"></i><i class="drip" style="--x: 60%; --h: .16em; --t: 3.4s; --w: 1.4s; --s: .9"></i><i class="drip" style="--x: 77%; --h: .2em; --t: 4.6s; --w: .7s"></i><i class="drip" style="--x: 90%; --h: .1em; --t: 2.8s; --w: 1.8s; --s: .8"></i></em></span></span>
         </h1>
-        <p class="intro">La siguiente ronda puede ser la última.<br />Entra en <strong>Burned Mansion</strong> y descubre hasta dónde puedes llegar.</p>
+        <p class="intro">Una mansión devorada por el fuego. Una estación de metro soviética sellada bajo tierra. Dos lugares que el mundo prefirió olvidar, y una sola regla: <strong>aguanta una ronda más.</strong></p>
         <div class="hero-actions">
-          <a class="cta" href="#inscripcion" data-points="100"><span class="cta-label">APUNTARME</span> <span class="cta-icon" aria-hidden="true">↗</span></a>
+          <div class="hero-play">
+            <a class="cta cta-hero" href="https://zeroed.es" data-play="web" data-points="100"><span class="cta-label">JUGAR AHORA</span> <span class="cta-icon" aria-hidden="true">↗</span></a>
+            <p class="cta-note"><span class="live-dot" aria-hidden="true"></span> Directo en el navegador · sin descargas</p>
+          </div>
+          <a class="cta cta-ghost" href="#jugar" data-play="android" data-points="100">
+            <svg class="cta-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9h10v8a1 1 0 0 1-1 1h-1v3h-2v-3h-2v3H9v-3H8a1 1 0 0 1-1-1zM4 9h2v7H4zm14 0h2v7h-2zM8.2 4.4 7.2 2.8l.6-.4 1 1.7A6 6 0 0 1 12 3.3a6 6 0 0 1 3.2.8l1-1.7.6.4-1 1.6A5 5 0 0 1 17 8H7a5 5 0 0 1 1.2-3.6zM10 6.3a.6.6 0 1 0 0-1.2.6.6 0 0 0 0 1.2zm4 0a.6.6 0 1 0 0-1.2.6.6 0 0 0 0 1.2z"/></svg>
+            <span class="cta-label">ANDROID</span>
+          </a>
         </div>
-        <ul class="platforms" aria-label="Plataformas">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9h10v8a1 1 0 0 1-1 1h-1v3h-2v-3h-2v3H9v-3H8a1 1 0 0 1-1-1zM4 9h2v7H4zm14 0h2v7h-2zM8.2 4.4 7.2 2.8l.6-.4 1 1.7A6 6 0 0 1 12 3.3a6 6 0 0 1 3.2.8l1-1.7.6.4-1 1.6A5 5 0 0 1 17 8H7a5 5 0 0 1 1.2-3.6zM10 6.3a.6.6 0 1 0 0-1.2.6.6 0 0 0 0 1.2zm4 0a.6.6 0 1 0 0-1.2.6.6 0 0 0 0 1.2z"/></svg>Android</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3a15 15 0 0 0-1.3-3.8A8 8 0 0 1 18.9 8zM12 4.1A13 13 0 0 1 13.8 8h-3.6A13 13 0 0 1 12 4.1zM4.3 14a8 8 0 0 1 0-4h3.4a16 16 0 0 0 0 4zm.8 2h3a15 15 0 0 0 1.3 3.8A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.3-3.8A15 15 0 0 0 8.1 8zM12 19.9a13 13 0 0 1-1.8-3.9h3.6a13 13 0 0 1-1.8 3.9zm2.2-5.9H9.8a14 14 0 0 1 0-4h4.4a14 14 0 0 1 0 4zm.4 5.8a15 15 0 0 0 1.3-3.8h3a8 8 0 0 1-4.3 3.8zm1.7-5.8a16 16 0 0 0 0-4h3.4a8 8 0 0 1 0 4z"/></svg>Web</li>
+        <ul class="platforms" aria-label="Datos del juego">
+          <li>Web</li>
+          <li>Android</li>
+          <li>Solo o cooperativo</li>
+          <li>2 mapas</li>
         </ul>
       </div>
 
-      <section id="inscripcion" class="signup" aria-labelledby="signup-title">
+      <aside class="dossier" aria-label="Ficha de Zeroed" data-loc="mansion">
         <span class="tape tape-l" aria-hidden="true"></span>
         <span class="tape tape-r" aria-hidden="true"></span>
-        <p class="eyebrow type">EXPEDIENTE 115 </p>
-        <h2 id="signup-title">Sé parte de<br />la <span>primera ronda.</span></h2>
-        <p>Apúntate a la lista de la beta cerrada. Si eres seleccionado, te enviaremos la invitación por email.</p>
+        <p class="eyebrow type"><span class="dossier-code">EXPEDIENTE 115</span> · UBICACIÓN</p>
+        <p class="dossier-title" aria-live="off">Burned Mansion</p>
+        <dl class="dossier-stats">
+          <div><dt>Estado</dt><dd class="status-live"><i aria-hidden="true"></i> Infestada</dd></div>
+          <div><dt>Jugadores</dt><dd>1 – 2</dd></div>
+          <div><dt>Rondas</dt><dd><span class="infinite">∞</span></dd></div>
+          <div><dt>Salidas</dt><dd><span data-roll="0">0</span></dd></div>
+        </dl>
+        <div class="threat" aria-hidden="true">
+          <span>NIVEL DE AMENAZA</span>
+          <div class="threat-bar"><i></i></div>
+        </div>
+        <p class="dossier-note type">«Si estás leyendo esto, no abras la puerta del sótano.»</p>
+      </aside>
+
+      <a class="scroll-cue" href="#juego" aria-label="Bajar a El juego"><span></span></a>
+    </section>
+
+    <section id="juego" class="features" aria-labelledby="features-title" data-round="2">
+      <header class="section-head reveal">
+        <p class="eyebrow type"><span class="blink" aria-hidden="true"></span> <span data-scramble>01 · EL JUEGO</span></p>
+        <h2 id="features-title">Corre. Dispara.<br /><span>No mires atrás.</span></h2>
+      </header>
+      <div class="cards">
+        <article class="card reveal" style="--d: 0ms">
+          <span class="card-num">01</span>
+          <svg class="card-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c-12 0-21 9-21 20 0 7 3 11 6 14v8c0 2 2 4 4 4h4v-6h4v6h6v-6h4v6h4c2 0 4-2 4-4v-8c3-3 6-7 6-14C53 15 44 6 32 6zm-9 30a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm18 0a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm-9 6-3-6h6z"/></svg>
+          <h3>Sobrevive</h3>
+          <p>Oleadas de muertos que no se detienen. Cada ronda llegan más, más rápido y con más hambre. Tu única meta: seguir respirando.</p>
+        </article>
+        <article class="card reveal" style="--d: 120ms">
+          <span class="card-num">02</span>
+          <svg class="card-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 6 26v4h4v26h16V42h12v14h16V30h4v-4zm-10 30h-6v-8h6zm26 0h-6v-8h6zM29 30v-8h6v8z"/><path class="flame" d="M44 4c2 4-2 6 0 10 1-2 4-2 4-6 2 3 2 8-2 10-4 1-6-2-5-5 0-3 3-5 3-9z"/></svg>
+          <h3>Explora</h3>
+          <p>Dos mapas, dos pesadillas distintas. Pasillos calcinados sobre la tierra y túneles soviéticos bajo ella. Cada rincón esconde algo.</p>
+        </article>
+        <article class="card reveal" style="--d: 240ms">
+          <span class="card-num">03</span>
+          <svg class="card-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 10a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm20 0a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM8 50c0-10 6-18 14-18 4 0 7 2 10 5 3-3 6-5 10-5 8 0 14 8 14 18v4H8z"/></svg>
+          <h3>Resiste</h3>
+          <p>Entra solo o con un compañero. Cubríos las espaldas, coordinad cada ronda… o caed juntos.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="mapas" class="maps" aria-labelledby="maps-title" data-round="3">
+      <header class="section-head reveal">
+        <p class="eyebrow type"><span class="blink" aria-hidden="true"></span> <span data-scramble>02 · LOS MAPAS</span></p>
+        <h2 id="maps-title">Dos lugares olvidados.<br /><span>Elige dónde caer.</span></h2>
+      </header>
+      <nav class="map-switch reveal" aria-label="Mapas">
+        <a class="map-chip" href="#burned-mansion" data-chip="mansion"><span class="type">01</span> Burned Mansion</a>
+        <a class="map-chip" href="#station-33" data-chip="station"><span class="type">02</span> Station 33 <i lang="ru">СТАНЦИЯ 33</i></a>
+      </nav>
+
+      <article id="burned-mansion" class="map map-mansion" data-zone="mansion" aria-labelledby="mansion-title">
+        <div class="map-stage clip-reveal">
+          <svg class="art art-mansion" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="mn-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0505"/><stop offset=".6" stop-color="#2a0c06"/><stop offset="1" stop-color="#4a1406"/></linearGradient>
+              <radialGradient id="mn-fire" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff8a2a" stop-opacity=".75"/><stop offset=".45" stop-color="#c4301a" stop-opacity=".3"/><stop offset="1" stop-color="#5a0d06" stop-opacity="0"/></radialGradient>
+              <linearGradient id="mn-flame-grad" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff4a12"/><stop offset=".55" stop-color="#ff9a2a"/><stop offset="1" stop-color="#ffe08a" stop-opacity=".2"/></linearGradient>
+              <path id="mn-flame" d="M0 0 C-18 -10 -14 -38 -2 -66 C2 -46 14 -40 12 -24 C18 -28 20 -10 0 0Z" fill="url(#mn-flame-grad)"/>
+            </defs>
+            <rect width="640" height="400" fill="url(#mn-sky)"/>
+            <circle class="moon" cx="545" cy="70" r="24" fill="#e9d9b5"/>
+            <ellipse class="fireglow" cx="320" cy="170" rx="300" ry="160" fill="url(#mn-fire)"/>
+            <g class="smoke" fill="#1a0f0b">
+              <circle cx="300" cy="90" r="40"/><circle cx="350" cy="70" r="52"/><circle cx="270" cy="60" r="34"/><circle cx="180" cy="50" r="30"/>
+            </g>
+            <g class="flames">
+              <g transform="translate(300 128)"><use class="fl" href="#mn-flame"/></g>
+              <g transform="translate(338 138) scale(.8)"><use class="fl" href="#mn-flame"/></g>
+              <g transform="translate(262 148) scale(.7)"><use class="fl" href="#mn-flame"/></g>
+              <g transform="translate(372 160) scale(.6)"><use class="fl" href="#mn-flame"/></g>
+              <g transform="translate(165 96) scale(.55)"><use class="fl" href="#mn-flame"/></g>
+              <g transform="translate(500 196) scale(.5)"><use class="fl" href="#mn-flame"/></g>
+            </g>
+            <path class="sil" fill="#070403" d="M0 400 V362 H130 V160 L165 78 L200 160 V205 L320 112 L380 156 V120 H398 V170 L450 205 V222 L495 182 L540 222 V362 H640 V400 Z"/>
+            <g class="wins" fill="#ffb347">
+              <rect x="154" y="185" width="22" height="32"/><rect x="154" y="250" width="22" height="32"/>
+              <rect x="218" y="218" width="22" height="34"/><rect x="262" y="218" width="22" height="34"/><rect x="356" y="218" width="22" height="34"/><rect x="400" y="218" width="22" height="34"/>
+              <rect x="218" y="288" width="22" height="34"/><rect x="262" y="288" width="22" height="34"/><rect x="356" y="288" width="22" height="34"/><rect x="400" y="288" width="22" height="34"/>
+              <rect x="470" y="258" width="20" height="30"/><rect x="505" y="258" width="20" height="30"/>
+              <rect class="door" x="305" y="300" width="30" height="62"/>
+            </g>
+            <path fill="#050302" d="M0 362 H640 V400 H0Z"/>
+            <path fill="none" stroke="#050302" stroke-width="3" d="M20 362 V300 M14 318 L30 290 M40 362 V330 M600 362 V280 M592 300 L612 270 M606 320 L624 300"/>
+          </svg>
+          <div class="cam type" aria-hidden="true"><span class="rec">● REC</span> CAM 01 · VESTÍBULO <span data-timecode>00:00:00</span></div>
+          <span class="map-index" aria-hidden="true">01</span>
+        </div>
+        <div class="map-info reveal" style="--d: 120ms">
+          <p class="map-code type">MAPA 01 · EXPEDIENTE 115</p>
+          <h3 id="mansion-title" class="map-name">Burned Mansion</h3>
+          <p class="map-desc">Una mansión señorial devorada por un incendio que nadie supo explicar. Pasillos calcinados, habitaciones en penumbra y algo que golpea las paredes cada noche. El fuego no acabó con ella: <strong>la despertó.</strong></p>
+          <dl class="map-facts">
+            <div><dt>Ubicación</dt><dd>Mansión en ruinas</dd></div>
+            <div><dt>Ambiente</dt><dd>Fuego y ceniza</dd></div>
+            <div><dt>Estado</dt><dd>Infestada</dd></div>
+          </dl>
+        </div>
+        <div class="shots" role="list" aria-label="Capturas de Burned Mansion">
+          <figure class="shot clip-reveal" role="listitem" style="--d: 0ms">
+            <button class="shot-open" type="button" aria-label="Ampliar captura 1 de Burned Mansion">
+              <img src="/assets/screens/burned-mansion-1.webp" alt="Zombis avanzando por el comedor de Burned Mansion mientras el jugador dispara con la Ray Gun" width="1256" height="630" loading="lazy" decoding="async" data-reel />
+              <span class="shot-ph" aria-hidden="true"><b>CAPTURA 01</b><small>PRÓXIMAMENTE</small></span>
+            </button>
+            <figcaption>Burned Mansion · 01</figcaption>
+          </figure>
+          <figure class="shot clip-reveal" role="listitem" style="--d: 120ms">
+            <button class="shot-open" type="button" aria-label="Ampliar captura 2 de Burned Mansion">
+              <img src="/assets/screens/burned-mansion-2.webp" alt="Caja misteriosa en una habitación de Burned Mansion con un fusil y una vitrina iluminada" width="1256" height="630" loading="lazy" decoding="async" />
+              <span class="shot-ph" aria-hidden="true"><b>CAPTURA 02</b><small>PRÓXIMAMENTE</small></span>
+            </button>
+            <figcaption>Burned Mansion · 02</figcaption>
+          </figure>
+          <figure class="shot clip-reveal" role="listitem" style="--d: 240ms">
+            <button class="shot-open" type="button" aria-label="Ampliar captura 3 de Burned Mansion">
+              <img src="/assets/screens/burned-mansion-3.webp" alt="Puerta tapiada por 750 puntos en Burned Mansion mientras el jugador recarga una M1911" width="1256" height="630" loading="lazy" decoding="async" />
+              <span class="shot-ph" aria-hidden="true"><b>CAPTURA 03</b><small>PRÓXIMAMENTE</small></span>
+            </button>
+            <figcaption>Burned Mansion · 03</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article id="station-33" class="map map-station" data-zone="station" aria-labelledby="station-title">
+        <div class="map-stage clip-reveal">
+          <svg class="art art-station" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <radialGradient id="st-glow" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#9fe8d6" stop-opacity=".35"/><stop offset=".4" stop-color="#2c6f62" stop-opacity=".16"/><stop offset="1" stop-color="#020807" stop-opacity="0"/></radialGradient>
+              <radialGradient id="st-head" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fffdf0"/><stop offset=".22" stop-color="#ffeeb0" stop-opacity=".85"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+              <linearGradient id="st-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06100e"/><stop offset="1" stop-color="#1a2a25"/></linearGradient>
+              <path id="st-ring" class="arch" d="M40 400 V190 Q40 40 320 40 Q600 40 600 190 V400" vector-effect="non-scaling-stroke"/>
+              <rect id="st-tube" x="270" y="54" width="100" height="7" rx="3.5"/>
+            </defs>
+            <rect width="640" height="400" fill="#030807"/>
+            <rect width="640" height="400" fill="url(#st-glow)"/>
+            <path d="M0 400 L320 200 L640 400Z" fill="url(#st-floor)"/>
+            <g class="rings">
+              <use href="#st-ring" transform="translate(320 200) scale(.12) translate(-320 -200)"/>
+              <use href="#st-ring" transform="translate(320 200) scale(.18) translate(-320 -200)"/>
+              <use href="#st-ring" transform="translate(320 200) scale(.26) translate(-320 -200)"/>
+              <use href="#st-ring" transform="translate(320 200) scale(.37) translate(-320 -200)"/>
+              <use href="#st-ring" transform="translate(320 200) scale(.52) translate(-320 -200)"/>
+              <use href="#st-ring" transform="translate(320 200) scale(.73) translate(-320 -200)"/>
+              <use href="#st-ring" transform="translate(320 200) scale(1.02) translate(-320 -200)"/>
+            </g>
+            <g class="tubes">
+              <use href="#st-tube" transform="translate(320 200) scale(.12) translate(-320 -200)"/>
+              <use href="#st-tube" transform="translate(320 200) scale(.18) translate(-320 -200)"/>
+              <use href="#st-tube" transform="translate(320 200) scale(.26) translate(-320 -200)"/>
+              <use href="#st-tube" transform="translate(320 200) scale(.37) translate(-320 -200)"/>
+              <use href="#st-tube" transform="translate(320 200) scale(.52) translate(-320 -200)"/>
+              <use href="#st-tube" transform="translate(320 200) scale(.73) translate(-320 -200)"/>
+              <use href="#st-tube" transform="translate(320 200) scale(1.02) translate(-320 -200)"/>
+            </g>
+            <g class="rails" fill="none" stroke="#5f7c74" stroke-width="2">
+              <path d="M236 400 L314 206 M286 400 L317 206 M354 400 L323 206 M404 400 L326 206"/>
+            </g>
+            <path class="edge" fill="none" stroke="#e8c547" stroke-width="3" stroke-dasharray="10 8" d="M120 400 L310 208 M520 400 L330 208"/>
+            <circle class="headlight" cx="320" cy="204" r="70" fill="url(#st-head)"/>
+            <g class="sign" transform="translate(52 128) skewY(16)">
+              <rect width="132" height="36" fill="#0c3a32" stroke="#7fd1c7" stroke-width="2"/>
+              <text x="66" y="25" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="19" letter-spacing="1" fill="#d8f3ec">СТАНЦИЯ 33</text>
+            </g>
+            <path class="star" transform="translate(560 140) skewY(-16)" fill="#c4161c" d="M0 -18 L5.3 -7.3 L17.1 -5.6 L8.6 2.8 L10.6 14.6 L0 9 L-10.6 14.6 L-8.6 2.8 L-17.1 -5.6 L-5.3 -7.3Z"/>
+          </svg>
+          <div class="cam type" aria-hidden="true"><span class="rec">● REC</span> КАМ 33-Б · ANDÉN <span data-timecode>00:00:00</span></div>
+          <span class="map-index" aria-hidden="true">02</span>
+        </div>
+        <div class="map-info reveal" style="--d: 120ms">
+          <p class="map-code type">MAPA 02 · <span lang="ru">ОБЪЕКТ 33</span></p>
+          <h3 id="station-title" class="map-name">Station 33</h3>
+          <p class="map-desc">Una estación de metro construida en plena Guerra Fría por la Unión Soviética y sellada sin dar explicaciones. Bajo tierra, los fluorescentes todavía parpadean y los carteles siguen en cirílico. Lo que se quedó abajo <strong>nunca volvió a subir.</strong></p>
+          <dl class="map-facts">
+            <div><dt>Ubicación</dt><dd>Bajo tierra, URSS</dd></div>
+            <div><dt>Época</dt><dd>Guerra Fría</dd></div>
+            <div><dt>Estado</dt><dd>Sellada</dd></div>
+          </dl>
+        </div>
+        <div class="shots" role="list" aria-label="Capturas de Station 33">
+          <figure class="shot clip-reveal" role="listitem" style="--d: 0ms">
+            <button class="shot-open" type="button" aria-label="Ampliar captura 1 de Station 33">
+              <img src="/assets/screens/station-33-1.webp" alt="Captura de Zeroed en Station 33" width="1600" height="900" loading="lazy" decoding="async" data-reel />
+              <span class="shot-ph" aria-hidden="true"><b>CAPTURA 01</b><small>PRÓXIMAMENTE</small></span>
+            </button>
+            <figcaption>Station 33 · 01</figcaption>
+          </figure>
+          <figure class="shot clip-reveal" role="listitem" style="--d: 120ms">
+            <button class="shot-open" type="button" aria-label="Ampliar captura 2 de Station 33">
+              <img src="/assets/screens/station-33-2.webp" alt="Captura de Zeroed en Station 33" width="1600" height="900" loading="lazy" decoding="async" />
+              <span class="shot-ph" aria-hidden="true"><b>CAPTURA 02</b><small>PRÓXIMAMENTE</small></span>
+            </button>
+            <figcaption>Station 33 · 02</figcaption>
+          </figure>
+          <figure class="shot clip-reveal" role="listitem" style="--d: 240ms">
+            <button class="shot-open" type="button" aria-label="Ampliar captura 3 de Station 33">
+              <img src="/assets/screens/station-33-3.webp" alt="Captura de Zeroed en Station 33" width="1600" height="900" loading="lazy" decoding="async" />
+              <span class="shot-ph" aria-hidden="true"><b>CAPTURA 03</b><small>PRÓXIMAMENTE</small></span>
+            </button>
+            <figcaption>Station 33 · 03</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <div class="kinetic" aria-hidden="true">
+      <p class="k-row" data-k="1"><span>SOBREVIVE</span> ✕ <span class="o">EXPLORA</span> ✕ <span>RESISTE</span> ✕ <span class="o">SOBREVIVE</span> ✕ <span>EXPLORA</span> ✕ <span class="o">RESISTE</span> ✕ <span>SOBREVIVE</span> ✕ <span class="o">EXPLORA</span> ✕</p>
+      <p class="k-row" data-k="-1"><span class="o">BURNED MANSION</span> ✕ <span>STATION 33</span> ✕ <span class="o">СТАНЦИЯ 33</span> ✕ <span>BURNED MANSION</span> ✕ <span class="o">STATION 33</span> ✕ <span>СТАНЦИЯ 33</span> ✕</p>
+    </div>
+
+    <section class="steps" aria-labelledby="steps-title" data-round="4">
+      <header class="section-head reveal">
+        <p class="eyebrow type"><span class="blink" aria-hidden="true"></span> <span data-scramble>03 · CÓMO SE JUEGA</span></p>
+        <h2 id="steps-title">Tres pasos<br />hacia el <span>infierno.</span></h2>
+      </header>
+      <ol class="step-list">
+        <li class="reveal" style="--d: 0ms"><span class="step-tally" aria-hidden="true"><svg class="tally" viewBox="0 0 120 80"></svg></span><div><h3>Entra</h3><p>Abre Zeroed en el navegador o instálalo en tu Android. En segundos estás dentro.</p></div></li>
+        <li class="reveal" style="--d: 120ms"><span class="step-tally" aria-hidden="true"><svg class="tally" viewBox="0 0 120 80"></svg></span><div><h3>Elige tu infierno</h3><p>La mansión en llamas o la estación soviética bajo tierra. Solo o con un compañero.</p></div></li>
+        <li class="reveal" style="--d: 240ms"><span class="step-tally" aria-hidden="true"><svg class="tally" viewBox="0 0 120 80"></svg></span><div><h3>Aguanta</h3><p>Cada zombi abatido suma puntos y cada ronda superada es una marca más en la pared. ¿Hasta dónde llegarás?</p></div></li>
+      </ol>
+    </section>
+
+    <section id="jugar" class="play" aria-labelledby="play-title" data-round="5">
+      <header class="section-head reveal">
+        <p class="eyebrow type"><span class="blink" aria-hidden="true"></span> <span data-scramble>04 · JUGAR</span></p>
+        <h2 id="play-title">¿Cuántas rondas<br /><span>aguantarás?</span></h2>
+      </header>
+      <div class="play-grid">
+        <a class="play-card reveal" href="https://zeroed.es" data-play="web" data-points="100" style="--d: 0ms">
+          <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3a15 15 0 0 0-1.3-3.8A8 8 0 0 1 18.9 8zM12 4.1A13 13 0 0 1 13.8 8h-3.6A13 13 0 0 1 12 4.1zM4.3 14a8 8 0 0 1 0-4h3.4a16 16 0 0 0 0 4zm.8 2h3a15 15 0 0 0 1.3 3.8A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.3-3.8A15 15 0 0 0 8.1 8zM12 19.9a13 13 0 0 1-1.8-3.9h3.6a13 13 0 0 1-1.8 3.9zm2.2-5.9H9.8a14 14 0 0 1 0-4h4.4a14 14 0 0 1 0 4zm.4 5.8a15 15 0 0 0 1.3-3.8h3a8 8 0 0 1-4.3 3.8zm1.7-5.8a16 16 0 0 0 0-4h3.4a8 8 0 0 1 0 4z"/></svg>
+          <span class="play-kicker type"><span class="live-dot" aria-hidden="true"></span> Recomendado · sin descargas</span>
+          <span class="play-name">Navegador</span>
+          <span class="play-desc">Juega ahora mismo desde tu ordenador.</span>
+          <span class="play-go">JUGAR EN WEB <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="play-card reveal" href="#novedades" data-play="android" data-points="100" style="--d: 120ms">
+          <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9h10v8a1 1 0 0 1-1 1h-1v3h-2v-3h-2v3H9v-3H8a1 1 0 0 1-1-1zM4 9h2v7H4zm14 0h2v7h-2zM8.2 4.4 7.2 2.8l.6-.4 1 1.7A6 6 0 0 1 12 3.3a6 6 0 0 1 3.2.8l1-1.7.6.4-1 1.6A5 5 0 0 1 17 8H7a5 5 0 0 1 1.2-3.6zM10 6.3a.6.6 0 1 0 0-1.2.6.6 0 0 0 0 1.2zm4 0a.6.6 0 1 0 0-1.2.6.6 0 0 0 0 1.2z"/></svg>
+          <span class="play-kicker type">En tu bolsillo</span>
+          <span class="play-name">Android</span>
+          <span class="play-desc">Llévate la pesadilla a donde vayas.</span>
+          <span class="play-go">DESCARGAR <span aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section id="novedades" class="news" aria-labelledby="news-title">
+      <div class="news-copy reveal">
+        <p class="eyebrow type"><span class="blink" aria-hidden="true"></span> <span data-scramble>05 · NOVEDADES</span></p>
+        <h2 id="news-title">No te pierdas<br />la <span>siguiente ronda.</span></h2>
+        <p>Zeroed sigue creciendo. Déjanos tu email y te avisaremos de actualizaciones, contenido nuevo y todo lo que se cuece en la mansión y en los túneles. Sin spam: solo cuando haya algo que contar.</p>
+      </div>
+      <section class="signup reveal" aria-label="Suscripción a novedades" style="--d: 120ms">
+        <span class="tape tape-l" aria-hidden="true"></span>
+        <span class="tape tape-r" aria-hidden="true"></span>
         <form id="beta-form" method="post" action="/api/beta">
           <label for="email">Tu email</label>
           <div class="field">
@@ -90,75 +366,38 @@
             <span class="field-corner" aria-hidden="true"></span>
           </div>
           <div class="honeypot" aria-hidden="true"><label for="website">Tu web</label><input id="website" name="website" tabindex="-1" autocomplete="off" /></div>
-          <label class="consent"><input name="consent" type="checkbox" required /><span class="check" aria-hidden="true"></span><span>Quiero recibir la invitación y comunicaciones sobre esta beta. He leído la <a href="/privacy.html#beta">política de privacidad</a>.</span></label>
-          <button class="cta cta-block" type="submit"><span class="cta-label">APUNTARME A LA BETA</span> <span class="cta-icon" aria-hidden="true">↗</span></button>
+          <label class="consent"><input name="consent" type="checkbox" required /><span class="check" aria-hidden="true"></span><span>Quiero recibir novedades sobre Zeroed por email. He leído la <a href="/privacy.html">política de privacidad</a>.</span></label>
+          <button class="cta cta-block" type="submit"><span class="cta-label">AVISADME</span> <span class="cta-icon" aria-hidden="true">↗</span></button>
           <p id="form-status" role="status" aria-live="polite"></p>
         </form>
         <noscript><p>Activa JavaScript para enviar tu solicitud.</p></noscript>
-        <a class="privacy" href="/privacy.html#beta">Privacidad y uso ↗</a>
       </section>
-    </section>
-
-    <div class="tape-band" aria-hidden="true">
-      <div class="tape-track">
-        <span>BURNED MANSION ✕ THE DEAD ARE COMING ✕ NO HAY SALIDA ✕ AGUANTA UNA RONDA MÁS ✕ BURNED MANSION ✕ THE DEAD ARE COMING ✕ NO HAY SALIDA ✕ AGUANTA UNA RONDA MÁS ✕&nbsp;</span>
-        <span>BURNED MANSION ✕ THE DEAD ARE COMING ✕ NO HAY SALIDA ✕ AGUANTA UNA RONDA MÁS ✕ BURNED MANSION ✕ THE DEAD ARE COMING ✕ NO HAY SALIDA ✕ AGUANTA UNA RONDA MÁS ✕&nbsp;</span>
-      </div>
-    </div>
-
-    <section class="features" aria-labelledby="features-title" data-round="2">
-      <header class="section-head reveal">
-        <h2 id="features-title">Esto es lo que<br />te <span>espera.</span></h2>
-      </header>
-      <div class="cards">
-        <article class="card reveal" style="--d: 0ms">
-          <span class="card-num">01</span>
-          <svg class="card-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c-12 0-21 9-21 20 0 7 3 11 6 14v8c0 2 2 4 4 4h4v-6h4v6h6v-6h4v6h4c2 0 4-2 4-4v-8c3-3 6-7 6-14C53 15 44 6 32 6zm-9 30a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm18 0a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm-9 6-3-6h6z"/></svg>
-          <h3>Sobrevive</h3>
-          <p>Rondas de zombis. Cada vez más difíciles. Cada vez más rápidos.</p>
-        </article>
-        <article class="card reveal" style="--d: 120ms">
-          <span class="card-num">02</span>
-          <svg class="card-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 6 26v4h4v26h16V42h12v14h16V30h4v-4zm-10 30h-6v-8h6zm26 0h-6v-8h6zM29 30v-8h6v8z"/><path class="flame" d="M44 4c2 4-2 6 0 10 1-2 4-2 4-6 2 3 2 8-2 10-4 1-6-2-5-5 0-3 3-5 3-9z"/></svg>
-          <h3>Explora</h3>
-          <p>Una mansión en ruinas, devorada por el fuego. Secretos por descubrir aguardan...</p>
-        </article>
-        <article class="card reveal" style="--d: 240ms">
-          <span class="card-num">03</span>
-          <svg class="card-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 10a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm20 0a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM8 50c0-10 6-18 14-18 4 0 7 2 10 5 3-3 6-5 10-5 8 0 14 8 14 18v4H8z"/></svg>
-          <h3>Resiste</h3>
-          <p>En solitario o con un compañero. Cubríos las espaldas o caed juntos.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="steps" aria-labelledby="steps-title" data-round="3">
-      <header class="section-head reveal">
-        <h2 id="steps-title">Cómo entrar<br />en la <span>beta cerrada.</span></h2>
-      </header>
-      <ol class="step-list">
-        <li class="reveal" style="--d: 0ms"><span class="step-tally" aria-hidden="true"><svg class="tally" viewBox="0 0 120 80"></svg></span><div><h3>Apúntate</h3><p>Deja tu email en el formulario. Sin cuentas, sin contraseñas.</p></div></li>
-        <li class="reveal" style="--d: 120ms"><span class="step-tally" aria-hidden="true"><svg class="tally" viewBox="0 0 120 80"></svg></span><div><h3>Espera la señal</h3><p>Revisamos las solicitudes y elegimos a los primeros supervivientes.</p></div></li>
-        <li class="reveal" style="--d: 240ms"><span class="step-tally" aria-hidden="true"><svg class="tally" viewBox="0 0 120 80"></svg></span><div><h3>Entra en la mansión</h3><p>Si eres seleccionado, te llega la invitación por email para jugar en Android o en la web.</p></div></li>
-      </ol>
-      <div class="final-call reveal" data-round="4">
-        <p class="type">¿Cuántas rondas aguantarás?</p>
-        <a class="cta" href="#inscripcion" data-points="100"><span class="cta-label">APUNTARME A LA BETA</span> <span class="cta-icon" aria-hidden="true">↗</span></a>
-      </div>
     </section>
 
     <aside class="dedication reveal" aria-labelledby="dedication-title">
       <p class="eyebrow type"><span class="blink" aria-hidden="true"></span> DEDICATORIA</p>
       <h2 id="dedication-title">Para los primeros <span>supervivientes.</span></h2>
-      <p>Unas palabras para todos los que probasteis Zeroed en las pruebas internas y en la beta cerrada.</p>
+      <p>Zeroed existe gracias a quienes lo probaron primero, en las pruebas internas y en la beta cerrada. Esto va por vosotros.</p>
       <a class="dedication-link" href="/agradecimientos.html">LEER LA DEDICATORIA <span aria-hidden="true">→</span></a>
     </aside>
   </main>
 
+  <dialog id="lightbox" class="lightbox" aria-label="Captura ampliada">
+    <figure>
+      <img alt="" />
+      <figcaption class="type"></figcaption>
+    </figure>
+    <button class="lb-btn lb-close" type="button" aria-label="Cerrar">✕</button>
+    <button class="lb-btn lb-prev" type="button" aria-label="Captura anterior">←</button>
+    <button class="lb-btn lb-next" type="button" aria-label="Captura siguiente">→</button>
+  </dialog>
+
   <footer>
     <span>© <span id="year">2026</span> ZEROED · BIEL40</span>
+    <a href="#mapas">Mapas</a>
+    <a href="#jugar">Jugar</a>
     <a href="/agradecimientos.html">Agradecimientos</a>
-    <a href="/privacy.html#beta">Privacidad</a>
+    <a href="/privacy.html">Privacidad</a>
     <a href="mailto:biel40aws@gmail.com">Contacto ↗</a>
     <button id="video-toggle" type="button" hidden>Pausar fondo</button>
   </footer>
