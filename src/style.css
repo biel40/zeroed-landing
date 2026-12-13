@@ -117,6 +117,10 @@ body:not(.is-booting) .boot { opacity: 0; visibility: hidden; }
 .music-toggle .mute { stroke: var(--blood-hi); }
 .music-toggle[aria-pressed="true"] { color: var(--bone); }
 .music-toggle[aria-pressed="true"] .mute, .music-toggle[aria-pressed="false"] .wave { display: none; }
+.language-switch { display: flex; border: 1px solid var(--line); }
+.language-switch button { width: 38px; height: 34px; padding: 0; border: 0; border-right: 1px solid var(--line); background: transparent; color: var(--ash); font: 11px var(--type); cursor: pointer; }
+.language-switch button:last-child { border-right: 0; }
+.language-switch button:hover, .language-switch button.active { color: var(--bone); background: #c4161c55; }
 
 /* ───────── Hero ───────── */
 .hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: clamp(32px, 5vw, 88px); padding-top: clamp(48px, 9vh, 110px); padding-bottom: 72px; align-items: center; }
@@ -260,6 +264,37 @@ input[type=email]:focus-visible { outline: none; }
 .final-call { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-top: clamp(56px, 7vw, 90px); padding: clamp(26px, 4vw, 44px); border: 1px solid #c4161c55; background: linear-gradient(90deg, #6e0a0d55, #0a080600); }
 .final-call p { margin: 0; font: clamp(22px, 2.6vw, 34px)/1.2 var(--type); color: var(--bone); }
 
+/* ───────── Maps, arsenal & showcase ───────── */
+.maps, .arsenal, .showcase { padding-block: clamp(80px, 12vw, 150px) 0; }
+.map-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.map-card { position: relative; min-height: 390px; overflow: hidden; padding: 30px; border: 1px solid var(--line); background: linear-gradient(160deg, #1b140fe8, #0a0806e8); }
+.map-card::after { content: ''; position: absolute; width: 220px; height: 220px; right: -120px; bottom: -120px; border: 1px solid #ece3cf18; transform: rotate(45deg); box-shadow: 0 0 0 24px #ece3cf05, 0 0 0 48px #ece3cf04; }
+.map-card.available { border-color: #c4161c88; background: linear-gradient(160deg, #6e0a0d66, #0d0908ed); }
+.map-status { display: flex; align-items: center; gap: 9px; margin-bottom: 42px; }
+.map-status span { width: 8px; height: 8px; border-radius: 50%; background: var(--blood-hi); box-shadow: 0 0 12px var(--blood-hi); }
+.map-status b { font: 11px var(--type); letter-spacing: .12em; color: var(--bone-dim); }
+.map-card.development .map-status span { background: var(--gold); box-shadow: 0 0 12px #ffd23f88; }
+.map-number { position: absolute; right: 18px; top: 12px; font: 400 82px/1 var(--display); color: transparent; -webkit-text-stroke: 1px #ece3cf20; }
+.map-card h3 { margin: 0 0 16px; font: 400 clamp(34px, 3vw, 48px)/.95 var(--display); letter-spacing: .02em; }
+.map-card p { min-height: 104px; margin: 0 0 22px; color: var(--bone-dim); line-height: 1.65; }
+.map-card ul { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.map-card li { border: 1px solid var(--line); padding: 7px 9px; font: 10px var(--type); letter-spacing: .08em; color: var(--bone-dim); }
+.arsenal-layout { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); background: #0a0806cc; }
+.weapon-feature { min-height: 260px; padding: clamp(24px, 3vw, 42px); }
+.weapon-feature + .weapon-feature { border-left: 1px solid var(--line); }
+.weapon-label { display: inline-block; margin-bottom: 36px; color: var(--blood-hi); font: 11px var(--type); letter-spacing: .12em; }
+.weapon-feature h3 { min-height: 58px; margin: 0 0 16px; font: 400 clamp(24px, 2.3vw, 36px)/1.1 var(--display); }
+.weapon-feature p { margin: 0; color: var(--bone-dim); line-height: 1.65; }
+.showcase { display: grid; grid-template-columns: 1fr minmax(280px, .75fr); align-items: end; gap: clamp(32px, 7vw, 100px); }
+.showcase-copy h2 { font-size: clamp(40px, 5vw, 78px); line-height: .95; }
+.showcase-copy > p:last-child { max-width: 36em; color: var(--bone-dim); line-height: 1.7; }
+.trophy-board { border: 1px solid var(--line); background: #0a0806cc; }
+.trophy-board div { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 14px; min-height: 86px; padding: 16px 18px; }
+.trophy-board div + div { border-top: 1px solid var(--line); }
+.trophy-board div span { font: 400 34px var(--display); color: var(--blood); }
+.trophy-board strong { text-transform: uppercase; }
+.trophy-board small { color: var(--gold); font: 9px var(--type); letter-spacing: .08em; }
+
 /* ───────── Reveal ───────── */
 .js .reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s ease var(--d, 0ms), transform .9s cubic-bezier(.2,.8,.2,1) var(--d, 0ms); }
 .reveal.in { opacity: 1; transform: none; }
@@ -280,14 +315,19 @@ footer button { background: transparent; color: inherit; font: inherit; border: 
 /* ───────── Responsive ───────── */
 @media (max-width: 960px) {
   .hud-round { display: none; }
-  .cards, .step-list { grid-template-columns: 1fr; }
+  .cards, .step-list, .map-grid, .arsenal-layout { grid-template-columns: 1fr; }
   .step-list li, .step-list li + li { padding: 28px 0; border-left: 0; border-bottom: 1px solid var(--line); flex-direction: row; gap: 22px; }
   .step-tally .tally { width: 70px; height: 46px; }
+  .weapon-feature + .weapon-feature { border-left: 0; border-top: 1px solid var(--line); }
+  .showcase { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
   .header { padding-block: 18px; }
   .wordmark { font-size: 28px; }
   .edition { display: none; }
+  .music-toggle { padding: 8px; }
+  .music-label { display: none; }
+  .language-switch button { width: 34px; }
   .hud { gap: 16px; }
   .hero { grid-template-columns: 1fr; gap: 56px; padding-block: 44px 64px; }
   h1 { font-size: clamp(58px, 17vw, 96px); }
@@ -299,6 +339,11 @@ footer button { background: transparent; color: inherit; font: inherit; border: 
   footer a:first-of-type { margin-left: 0; }
   .backdrop::after { background: linear-gradient(0deg, #0a0806, #0a080699); }
   .scanlines { display: none; }
+  .map-card { min-height: 340px; }
+  .map-card p { min-height: 0; }
+  .weapon-feature { min-height: 0; }
+  .trophy-board div { grid-template-columns: 44px 1fr; }
+  .trophy-board small { grid-column: 2; }
 }
 
 /* ───────── Entry gate (first gesture, so the music can start with sound) ───────── */

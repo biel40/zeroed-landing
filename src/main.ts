@@ -7,6 +7,229 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const year = document.getElementById('year');
 if (year) year.textContent = String(new Date().getFullYear());
 
+/* ───────── Language ───────── */
+const translations: Record<string, Record<string, string>> = {
+  es: {
+    'header.edition': '<i aria-hidden="true"></i> BETA CERRADA',
+    'tape.text': 'BURNED MANSION ✕ LOS MUERTOS VIENEN ✕ NO HAY SALIDA ✕ AGUANTA UNA RONDA MÁS ✕&nbsp;',
+    'gate.eyebrow': '<span class="blink" aria-hidden="true"></span> EXPEDIENTE 115',
+    'gate.enter': 'ENTRAR',
+    'hero.eyebrow': '<span class="blink" aria-hidden="true"></span> UN FPS DE SUPERVIVENCIA CONTRA ZOMBIS',
+    'hero.line1': 'LA MANSIÓN',
+    'hero.line2': 'TE <em class="blood">ESPERA.</em>',
+    'hero.intro': 'La siguiente ronda puede ser la última.<br />Entra en <strong>Burned Mansion</strong>, solo o en cooperativo.',
+    'hero.cta': 'APUNTARME',
+    'signup.eyebrow': 'EXPEDIENTE 115',
+    'signup.title': 'Sé parte de<br />la <span>primera ronda.</span>',
+    'signup.copy': 'Apúntate a la beta. Si eres seleccionado, recibirás la invitación por email.',
+    'signup.email': 'Tu email',
+    'signup.consent': 'Quiero recibir la invitación y comunicaciones sobre esta beta. He leído la <a href="/privacy.html#beta">política de privacidad</a>.',
+    'signup.submit': 'APUNTARME A LA BETA',
+    'signup.privacy': 'Privacidad y uso ↗',
+    'experience.eyebrow': 'NUEVA EXPERIENCIA',
+    'experience.title': 'Entra. Descubre.<br /><span>No pares.</span>',
+    'experience.card1.title': 'Nueva apertura',
+    'experience.card1.copy': 'Una cinemática y un menú principal con una escena dedicada a cada mapa.',
+    'experience.card2.title': 'Gráficos a tu medida',
+    'experience.card2.copy': 'Calidad Auto o Ultra Max con HDR, oclusión, sombras, reflejos y microdetalle.',
+    'experience.card3.title': 'Juega como quieras',
+    'experience.card3.copy': 'Teclado, táctil y mando; PWA, Android, Windows y Linux. Menús navegables con mando.',
+    'maps.eyebrow': 'EXPEDIENTES DE MAPA',
+    'maps.title': 'Tres destinos.<br /><span>Una sola pesadilla.</span>',
+    'maps.available': 'DISPONIBLE · BETA',
+    'maps.development': 'EN DESARROLLO · PREMIUM',
+    'maps.burned.copy': 'Solo y cooperativo de 2 jugadores. Descubre pistas dinámicas en «La última voluntad» y desbloquea el trofeo Platino.',
+    'maps.burned.mode': 'Solo / 2J cooperativo',
+    'maps.burned.secret': 'Easter egg secundario',
+    'maps.burned.trophy': 'Platino disponible',
+    'maps.station.copy': 'Búnker soviético con red eléctrica, forja KOVKA, ФАКЕЛ-33, Anillos y evacuación mediante el Protocolo 33 contra el CAPITÁN URSS.',
+    'maps.station.event': 'Protocolo 33',
+    'maps.cathedral.copy': 'La Seu de Palma en una Catedral multinivel: vidrieras, campanario, terrazas y catacumbas. El altar SACRAMENTUM mejora armas. «El último aliento» y «El Rito de los Reyes» culminan en IUDICIUM y JAUME I, huida en barca y las tres calaveras doradas.',
+    'maps.cathedral.easter': 'Doble easter egg',
+    'arsenal.eyebrow': 'ARSENAL ACTUALIZADO',
+    'arsenal.title': 'Cada bala cuenta.<br /><span>Cada arma mata.</span>',
+    'arsenal.weapons': 'ARMAS PRINCIPALES',
+    'arsenal.copy': 'Recarga por bala, inspecciones y rediseño completo de MP5 y Vector, con variantes forjadas: MP5A3 SENTINEL, VECTOR-X APEX, SCAR-X REQUIEM y AS VAL GHOST.',
+    'arsenal.special': 'ARMAS ESPECIALES',
+    'arsenal.specialCopy': 'EXHALIS y EXHALIS ASCENDANT con vórtices de almas renovados. REGIS MORTIS añade Ira del Rey y Royal Severance, junto a ФАКЕЛ-33, ZEUS-77 y VORTEX-9.',
+    'arsenal.tactical': 'COMBATE TÁCTICO',
+    'arsenal.tacticalTitle': 'F-1 · Posturas · Anillos',
+    'arsenal.tacticalCopy': 'Granadas cocinables con zombis tullidos, de pie, agachado o tumbado. Anillos de Resurrección, Prestidigitación, Armadura y Doble Disparo.',
+    'showcase.eyebrow': 'PROGRESIÓN Y VITRINA',
+    'showcase.title': 'Tu legado queda.<br /><span>Que sepan tu nombre.</span>',
+    'showcase.copy': 'Progresión sincronizada por cuenta en solitario y cooperativo. Nueva Vitrina con trofeos generales, de mapa y cooperativos, niveles, avisos y modelos 3D.',
+    'showcase.base': 'Platino Base',
+    'showcase.mansion': 'Platino Mansion',
+    'showcase.maps': 'Trofeos de mapa',
+    'showcase.available': 'DISPONIBLE',
+    'showcase.secret': 'SECRETOS',
+    'steps.title': 'Cómo entrar<br />en la <span>beta cerrada.</span>',
+    'steps.one.title': 'Apúntate',
+    'steps.one.copy': 'Deja tu email en el formulario. Sin cuentas, sin contraseñas.',
+    'steps.two.title': 'Espera la señal',
+    'steps.two.copy': 'Revisamos las solicitudes y elegimos a los primeros supervivientes.',
+    'steps.three.title': 'Entra en la mansión',
+    'steps.three.copy': 'Si eres seleccionado, recibirás la invitación por email.',
+    'steps.final': '¿Cuántas rondas aguantarás?'
+  },
+  en: {
+    'header.edition': '<i aria-hidden="true"></i> CLOSED BETA',
+    'tape.text': 'BURNED MANSION ✕ THE DEAD ARE COMING ✕ NO WAY OUT ✕ SURVIVE ONE MORE ROUND ✕&nbsp;',
+    'gate.eyebrow': '<span class="blink" aria-hidden="true"></span> DOSSIER 115',
+    'gate.enter': 'ENTER',
+    'hero.eyebrow': '<span class="blink" aria-hidden="true"></span> A ZOMBIE SURVIVAL FPS',
+    'hero.line1': 'THE MANSION',
+    'hero.line2': 'IS <em class="blood">WAITING.</em>',
+    'hero.intro': 'The next round could be your last.<br />Enter <strong>Burned Mansion</strong>, solo or in co-op.',
+    'hero.cta': 'JOIN THE BETA',
+    'signup.eyebrow': 'DOSSIER 115',
+    'signup.title': 'Be part of<br />the <span>first round.</span>',
+    'signup.copy': 'Join the beta. If selected, you will receive an invitation by email.',
+    'signup.email': 'Your email',
+    'signup.consent': 'I want to receive the invitation and beta updates. I have read the <a href="/privacy.html#beta">privacy policy</a>.',
+    'signup.submit': 'JOIN THE BETA',
+    'signup.privacy': 'Privacy & usage ↗',
+    'experience.eyebrow': 'NEW EXPERIENCE',
+    'experience.title': 'Enter. Discover.<br /><span>Never stop.</span>',
+    'experience.card1.title': 'New opening',
+    'experience.card1.copy': 'A cinematic intro and a main menu with a dedicated scene for every map.',
+    'experience.card2.title': 'Graphics your way',
+    'experience.card2.copy': 'Auto or Ultra Max quality with HDR, ambient occlusion, shadows, reflections and scenery detail.',
+    'experience.card3.title': 'Play your way',
+    'experience.card3.copy': 'Keyboard, touch and controller; PWA, Android, Windows and Linux. Full controller menu navigation.',
+    'maps.eyebrow': 'MAP DOSSIERS',
+    'maps.title': 'Three destinations.<br /><span>One nightmare.</span>',
+    'maps.available': 'AVAILABLE · BETA',
+    'maps.development': 'IN DEVELOPMENT · PREMIUM',
+    'maps.burned.copy': 'Solo and 2-player co-op. Follow dynamic clues in “The Last Will” and unlock the Platinum trophy.',
+    'maps.burned.mode': 'Solo / 2P co-op',
+    'maps.burned.secret': 'Secondary easter egg',
+    'maps.burned.trophy': 'Platinum available',
+    'maps.station.copy': 'A Soviet bunker with an electrical system, KOVKA forge, ФАКЕЛ-33, Rings and the Protocol 33 evacuation against CAPTAIN URSS.',
+    'maps.station.event': 'Protocol 33',
+    'maps.cathedral.copy': 'Palma’s La Seu reimagined across multiple levels: stained glass, bell tower, terraces and catacombs. The SACRAMENTUM altar upgrades weapons. “The Last Breath” and “The Rite of the Kings” lead to IUDICIUM and JAUME I, a final boat escape and the three golden skulls.',
+    'maps.cathedral.easter': 'Double easter egg',
+    'arsenal.eyebrow': 'UPDATED ARSENAL',
+    'arsenal.title': 'Every bullet counts.<br /><span>Every weapon kills.</span>',
+    'arsenal.weapons': 'PRIMARY WEAPONS',
+    'arsenal.copy': 'Ball-by-ball reloading, inspections and complete MP5 and Vector redesigns, including MP5A3 SENTINEL, VECTOR-X APEX, SCAR-X REQUIEM and AS VAL GHOST.',
+    'arsenal.special': 'SPECIAL WEAPONS',
+    'arsenal.specialCopy': 'EXHALIS and EXHALIS ASCENDANT with renewed soul vortices. REGIS MORTIS adds King’s Rage and Royal Severance, plus ФАКЕЛ-33, ZEUS-77 and VORTEX-9.',
+    'arsenal.tactical': 'TACTICAL COMBAT',
+    'arsenal.tacticalTitle': 'F-1 · Stances · Rings',
+    'arsenal.tacticalCopy': 'Cookable F-1 grenades with crippled zombies, standing, crouching or prone stances, and Resurrection, Prestidigitation, Armor and Double Shot Rings.',
+    'showcase.eyebrow': 'PROGRESSION & TROPHIES',
+    'showcase.title': 'Your legacy remains.<br /><span>Make your name known.</span>',
+    'showcase.copy': 'Account-synchronized progression in solo and co-op. A new Trophy Case with general, map and co-op trophies, levels, unlock alerts and 3D inspection.',
+    'showcase.base': 'Base Platinum',
+    'showcase.mansion': 'Mansion Platinum',
+    'showcase.maps': 'Map trophies',
+    'showcase.available': 'AVAILABLE',
+    'showcase.secret': 'SECRETS',
+    'steps.title': 'How to enter<br />the <span>closed beta.</span>',
+    'steps.one.title': 'Sign up',
+    'steps.one.copy': 'Leave your email in the form. No accounts. No passwords.',
+    'steps.two.title': 'Wait for the signal',
+    'steps.two.copy': 'We review applications and select the first survivors.',
+    'steps.three.title': 'Enter the mansion',
+    'steps.three.copy': 'If selected, you will receive the invitation by email.',
+    'steps.final': 'How many rounds can you survive?'
+  },
+  ca: {
+    'header.edition': '<i aria-hidden="true"></i> BETA TANCADA',
+    'tape.text': 'BURNED MANSION ✕ ARRIBEN els MORTS ✕ NO HI HA SORTIDA ✕ RESISTEIX UNA RONDA MÉS ✕&nbsp;',
+    'gate.eyebrow': '<span class="blink" aria-hidden="true"></span> EXPEDIENT 115',
+    'gate.enter': 'ENTRAR',
+    'hero.eyebrow': '<span class="blink" aria-hidden="true"></span> UN FPS DE SUPERVIVÈNCIA CONTRA ZOMBIS',
+    'hero.line1': 'LA MANSIÓ',
+    'hero.line2': 'T<span aria-hidden="true">’</span> <em class="blood">ESPERA.</em>',
+    'hero.intro': 'La següent ronda podria ser l’última.<br />Entra a <strong>Burned Mansion</strong>, sol o en cooperatiu.',
+    'hero.cta': 'APUNTAR-M’HI',
+    'signup.eyebrow': 'EXPEDIENT 115',
+    'signup.title': 'Forma part de<br />la <span>primera ronda.</span>',
+    'signup.copy': 'Apunta’t a la beta. Si ets seleccionat, rebràs la invitació per correu.',
+    'signup.email': 'El teu correu',
+    'signup.consent': 'Vull rebre la invitació i comunicacions sobre aquesta beta. He llegit la <a href="/privacy.html#beta">política de privadesa</a>.',
+    'signup.submit': 'APUNTAR-M’HI A LA BETA',
+    'signup.privacy': 'Privadesa i ús ↗',
+    'experience.eyebrow': 'NOVA EXPERIÈNCIA',
+    'experience.title': 'Entra. Descobreix.<br /><span>No t’aturis.</span>',
+    'experience.card1.title': 'Nova obertura',
+    'experience.card1.copy': 'Una cinemàtica i un menú principal amb una escena dedicada a cada mapa.',
+    'experience.card2.title': 'Gràfics al teu gust',
+    'experience.card2.copy': 'Qualitat Auto o Ultra Max amb HDR, oclusió, ombres, reflexos i microdetall.',
+    'experience.card3.title': 'Juga com vulguis',
+    'experience.card3.copy': 'Teclat, tàctil i comandament; PWA, Android, Windows i Linux. Menús navegables amb comandament.',
+    'maps.eyebrow': 'EXPEDIENTS DE MAPA',
+    'maps.title': 'Tres destins.<br /><span>Un sol malson.</span>',
+    'maps.available': 'DISPONIBLE · BETA',
+    'maps.development': 'EN DESENVOLUPAMENT · PREMIUM',
+    'maps.burned.copy': 'Sol i cooperatiu de 2 jugadors. Descobreix pistes dinàmiques a «La darrera voluntat» i desbloqueja el trofeu Platí.',
+    'maps.burned.mode': 'Sol / 2J cooperatiu',
+    'maps.burned.secret': 'Easter egg secundari',
+    'maps.burned.trophy': 'Platí disponible',
+    'maps.station.copy': 'Búnquer soviètic amb sistema elèctric, forja KOVKA, ФАКЕЛ-33, Anells i evacuació mitjançant el Protocol 33 contra el CAPITÀ URSS.',
+    'maps.station.event': 'Protocol 33',
+    'maps.cathedral.copy': 'La Seu de Palma en una Catedral multinivell: vidrieres, campanar, terrasses i catacumbes. L’altar SACRAMENTUM millora les armes. «El darrer alè» i «El Ritu dels Reis» desemboquen en IUDICIUM i JAUME I, fugida final en barca i les tres calaveres daurades.',
+    'maps.cathedral.easter': 'Doble easter egg',
+    'arsenal.eyebrow': 'ARSENAL ACTUALITZAT',
+    'arsenal.title': 'Cada bala compta.<br /><span>Cada arma mata.</span>',
+    'arsenal.weapons': 'ARMES PRINCIPALS',
+    'arsenal.copy': 'Recàrrega bala a bala, inspeccions i redisseny complet del MP5 i Vector, amb variants forjades: MP5A3 SENTINEL, VECTOR-X APEX, SCAR-X REQUIEM i AS VAL GHOST.',
+    'arsenal.special': 'ARMES ESPECIALS',
+    'arsenal.specialCopy': 'EXHALIS i EXHALIS ASCENDANT amb vòrtexs d’ànimes renovats. REGIS MORTIS afegeix Ira del Rei i Royal Severance, a més de ФАКЕЛ-33, ZEUS-77 i VORTEX-9.',
+    'arsenal.tactical': 'COMBAT TÀCTIC',
+    'arsenal.tacticalTitle': 'F-1 · Postures · Anells',
+    'arsenal.tacticalCopy': 'Granades cocinables amb zombis tullats, dret, ajupit o estirat. Anells de Resurrecció, Prestidigitació, Armadura i Doble Dispar.',
+    'showcase.eyebrow': 'PROGRESSIÓ I VITRINA',
+    'showcase.title': 'El teu llegat perdura.<br /><span>Que sàpiguen el teu nom.</span>',
+    'showcase.copy': 'Progressió sincronitzada per compte en solitari i cooperatiu. Nova Vitrina amb trofeus generals, de mapa i cooperatius, nivells, avisos i inspecció 3D.',
+    'showcase.base': 'Platí Base',
+    'showcase.mansion': 'Platí Mansió',
+    'showcase.maps': 'Trofeus de mapa',
+    'showcase.available': 'DISPONIBLE',
+    'showcase.secret': 'SEGRETS',
+    'steps.title': 'Com entrar<br />a la <span>beta tancada.</span>',
+    'steps.one.title': 'Apunta-t’hi',
+    'steps.one.copy': 'Deixa el teu correu al formulari. Sense comptes, sense contrasenyes.',
+    'steps.two.title': 'Espera el senyal',
+    'steps.two.copy': 'Revisem les sol·licituds i triem els primers supervivents.',
+    'steps.three.title': 'Entra a la mansió',
+    'steps.three.copy': 'Si ets seleccionat, rebràs la invitació per correu.',
+    'steps.final': 'Quantes rondes aguantaràs?'
+  }
+};
+
+const languageKey = 'zeroed-language';
+let currentLanguage = 'es';
+function applyLanguage(lang: string) {
+  const selected = translations[lang] ? lang : 'es';
+  currentLanguage = selected;
+  const dictionary = translations[selected] ?? translations['es']!;
+  document.documentElement.lang = selected;
+  document.title = selected === 'en'
+    ? 'ZEROED | Survive. Resist. Unlock.'
+    : selected === 'ca'
+      ? 'ZEROED | Sobreviu. Resisteix. Desbloqueja.'
+      : 'ZEROED | Sobrevive. Resiste. Desbloquea.';
+  document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {
+    const value = dictionary[el.dataset['i18n']!];
+    if (value) el.innerHTML = value;
+  });
+  document.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((button) => {
+    button.classList.toggle('active', button.dataset['lang'] === selected);
+  });
+  try { localStorage.setItem(languageKey, selected); } catch { /* Ignore. */ }
+  window.dispatchEvent(new CustomEvent('zeroed:language', { detail: selected }));
+}
+
+let initialLanguage = 'es';
+try { initialLanguage = localStorage.getItem(languageKey) || 'es'; } catch { /* Ignore. */ }
+document.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((button) => {
+  button.addEventListener('click', () => applyLanguage(button.dataset['lang'] || 'es'));
+});
+applyLanguage(initialLanguage);
+
 // Rough-edged filter shared by every tally mark so they look painted, not vector-perfect.
 body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
   <filter id="blood-goo" x="-10%" y="-20%" width="120%" height="200%" color-interpolation-filters="sRGB">
@@ -270,15 +493,21 @@ form.addEventListener('submit', (event) => {
         body: JSON.stringify({ email: fields.get('email'), consent: fields.get('consent') === 'on', website: fields.get('website') }),
       });
       if (!response.ok) {
-        setStatus(response.status === 503
-          ? 'Las inscripciones todavía no están abiertas. Vuelve pronto.'
-          : 'No hemos podido enviar tu solicitud. Inténtalo de nuevo en unos minutos.', true);
+        setStatus(currentLanguage === 'en'
+          ? (response.status === 503 ? 'Registrations are not open yet. Check back soon.' : 'We could not send your request. Try again in a few minutes.')
+          : currentLanguage === 'ca'
+            ? (response.status === 503 ? 'Les inscripcions encara no estan obertes. Torna aviat.' : 'No hem pogut enviar la sol·licitud. Torna-ho a provar en uns minuts.')
+            : (response.status === 503 ? 'Las inscripciones todavía no están abiertas. Vuelve pronto.' : 'No hemos podido enviar tu solicitud. Inténtalo de nuevo en unos minutos.'), true);
         return;
       }
       const result: { ok?: boolean } = await response.json();
       if (result.ok !== true) throw new Error('Unexpected signup response');
       form.reset();
-      setStatus('¡Solicitud enviada! Te avisaremos por email si eres seleccionado.');
+      setStatus(currentLanguage === 'en'
+        ? 'Request sent! We will email you if selected.'
+        : currentLanguage === 'ca'
+          ? 'Sol·licitud enviada! T’avisem per correu si ets seleccionat.'
+          : '¡Solicitud enviada! Te avisaremos por email si eres seleccionado.');
       const rect = submit.getBoundingClientRect();
       addPoints(1000, rect.left + rect.width / 2, rect.top, true);
       setRound(5);
@@ -286,7 +515,11 @@ form.addEventListener('submit', (event) => {
       void signup.offsetWidth;
       signup.classList.add('success');
     } catch {
-      setStatus('No hemos podido confirmar el envío. Comprueba tu conexión e inténtalo de nuevo en unos minutos.', true);
+      setStatus(currentLanguage === 'en'
+        ? 'We could not confirm the submission. Check your connection and try again.'
+        : currentLanguage === 'ca'
+          ? 'No hem pogut confirmar l’enviament. Comprova la connexió i torna-ho a provar.'
+          : 'No hemos podido confirmar el envío. Comprueba tu conexión e inténtalo de nuevo en unos minutos.', true);
     } finally {
       pending = false;
       submit.disabled = false;
