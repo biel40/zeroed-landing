@@ -49,11 +49,11 @@ export function createBetaHandler(sendMail, isConfigured) {
     if (!isConfigured()) return reply(503, { ok: false });
     try {
       const result = await sendMail({
-        from: { name: 'Zeroed · Beta', address: BETA_INBOX },
+        from: { name: 'Zeroed · Novedades', address: BETA_INBOX },
         to: BETA_INBOX,
         replyTo: email,
-        subject: 'Zeroed · Nueva solicitud para la beta cerrada',
-        text: `Nueva solicitud desde la landing de Zeroed\n\nEmail: ${email}\nFecha: ${new Date().toISOString()}\n\nHa aceptado recibir la invitación y comunicaciones sobre esta beta y ha indicado que ha leído la política de privacidad.\n\nPuedes responder a este correo para contactar con el solicitante.`,
+        subject: 'Zeroed · Nueva suscripción a novedades',
+        text: `Nueva suscripción desde la web de Zeroed\n\nEmail: ${email}\nFecha: ${new Date().toISOString()}\n\nHa aceptado recibir novedades sobre Zeroed por email y ha indicado que ha leído la política de privacidad.\n\nPuedes responder a este correo para contactar con el suscriptor.`,
         disableFileAccess: true,
         disableUrlAccess: true,
       });

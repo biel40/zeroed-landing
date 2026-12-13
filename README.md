@@ -1,8 +1,20 @@
-# Zeroed Landing
+# Zeroed Web
 
-Proyecto independiente de inscripción a la beta cerrada. No importa código del
-juego ni necesita que exista el checkout de Zeroed. Incluye HTML/CSS/TypeScript,
-Vite y una función Node para enviar las solicitudes a biel40aws@gmail.com.
+Web principal de Zeroed, el FPS de supervivencia contra zombis. No importa
+código del juego ni necesita que exista el checkout de Zeroed. Incluye
+HTML/CSS/TypeScript, Vite y una función Node que envía las suscripciones a
+novedades a biel40aws@gmail.com.
+
+Los botones de jugar usan VITE_PLAY_WEB_URL y VITE_PLAY_ANDROID_URL (ver
+`.env.example`). Si no están configuradas, llevan al formulario de novedades.
+
+La página `agradecimientos.html` contiene la dedicatoria a los participantes de
+las pruebas internas y la beta cerrada; se enlaza desde el final de la landing
+y el pie de página, y comparte estilos y efecto de brasas con la portada.
+
+La portada presenta los dos mapas, Burned Mansion y Station 33, con ilustraciones
+animadas en SVG, capturas ampliables y un ambiente que cambia (brasas o polvo frío)
+según el mapa que esté en pantalla.
 
 ## Desarrollo y validación
 
@@ -52,7 +64,22 @@ consentimiento y campo trampa. El campo trampa es protección básica, no CAPTCH
 ni límite de envíos. El aviso de privacidad corresponde exclusivamente a la
 landing y está en `public/privacy.html`.
 
-## Captura y vídeo
+## Capturas de los mapas
+
+La sección Mapas muestra tres capturas por mapa. Guárdalas en
+`public/assets/screens/` con estos nombres exactos (16:9, proporción 2:1 o 16:9, en WebP):
+
+| Mapa | Archivos |
+| --- | --- |
+| Burned Mansion | `burned-mansion-1.webp`, `burned-mansion-2.webp`, `burned-mansion-3.webp` |
+| Station 33 | `station-33-1.webp`, `station-33-2.webp`, `station-33-3.webp` |
+
+La primera de cada mapa es la grande y además se usa en el fondo animado de toda
+la web. Las capturas se pueden ampliar en un visor. Mientras falte un archivo se
+muestra un marcador "Próximamente" en su lugar. Para cambiar nombres, formato o
+textos (alt y pie de foto), edita los bloques `<figure class="shot">` de `index.html`.
+
+## Vídeo de fondo (opcional)
 
 Guarda los archivos en `public/assets/beta/` y configura antes de compilar:
 
@@ -61,7 +88,7 @@ VITE_BETA_POSTER_URL=/assets/beta/burned-mansion.webp
 VITE_BETA_VIDEO_URL=/assets/beta/gameplay.mp4
 ```
 
-Usa una captura comprimida y un clip corto sin audio. El fondo funciona sin
-medios ni autoplay. Ahorro de datos y movimiento reducido conservan la captura;
-hay un control de pausa. Los iconos incluidos son copias propias de la marca,
-sin referencias al checkout del juego.
+Usa una captura comprimida y un clip corto sin audio. Si hay vídeo, sustituye al
+fondo animado de capturas. El fondo funciona sin medios ni autoplay. Ahorro de
+datos y movimiento reducido conservan la captura; hay un control de pausa. Los
+iconos incluidos son copias propias de la marca, sin referencias al checkout del juego.

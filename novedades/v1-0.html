@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0806" />
+  <meta name="description" content="Zeroed v1.0: cooperativo para dos jugadores, Station 33, anillos, nuevas armas, zombis más vivos, mando y mucho más." />
+  <meta property="og:title" content="ZEROED · Zeroed v1.0: nuevas formas de sobrevivir" />
+  <meta property="og:description" content="Cooperativo para dos, Station 33, anillos, armas nuevas y más. Todas las novedades de Zeroed v1.0." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://zeroed.es/novedades/v1-0.html" />
+  <meta property="og:image" content="https://zeroed.es/zeroed-icon.png" />
+  <link rel="canonical" href="https://zeroed.es/novedades/v1-0.html" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>Zeroed v1.0: nuevas formas de sobrevivir | Zeroed</title>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <div class="fog fog-a"></div>
+    <div class="fog fog-b"></div>
+    <canvas id="embers"></canvas>
+  </div>
+  <div class="fx" aria-hidden="true">
+    <div class="vignette"></div>
+    <div class="grain"></div>
+    <div class="scanlines"></div>
+  </div>
+
+  <header class="header">
+    <a class="wordmark" href="/" aria-label="Zeroed, volver a la portada"><span class="glitch" data-text="ZEROED">ZEROED</span></a>
+    <a class="edition back-link" href="/#novedades">← NOVEDADES</a>
+  </header>
+
+  <main>
+    <article class="post" aria-labelledby="post-title">
+      <header class="post-head">
+        <p class="eyebrow type"><span class="blink" aria-hidden="true"></span> NOVEDADES · <time datetime="2026-10-31">31 OCT 2026</time> · V1.0</p>
+        <h1 id="post-title">
+          <span class="line"><span>Zeroed v1.0:</span></span>
+          <span class="line"><span><em class="blood">nuevas formas de sobrevivir.</em></span></span>
+        </h1>
+        <p class="post-lead">Zeroed v1.0 llega con muchas formas nuevas de aguantar una ronda más: ya no tienes que sobrevivir solo, hay un mapa nuevo bajo tierra y armas, anillos y zombis que no se parecen a los que conocías. Esto es lo que cambia.</p>
+      </header>
+
+      <div class="post-body letter">
+        <span class="tape tape-l" aria-hidden="true"></span>
+        <span class="tape tape-r" aria-hidden="true"></span>
+
+        <section aria-labelledby="coop">
+          <h2 id="coop">Cooperativo para <span>dos jugadores</span></h2>
+          <p>Ahora puedes crear una sala, compartir su código y jugar Burned Mansion con alguien a tu lado.</p>
+          <ul>
+            <li>Abrid puertas, reparad barricadas y descubrid juntos los secretos del mapa.</li>
+            <li>Si tu compañero cae, puedes reanimarlo, pero tendrás un tiempo limitado.</li>
+            <li>Tu compañero tiene modelo animado y sus disparos se oyen desde su posición.</li>
+            <li>Cada jugador lleva sus propios puntos, bajas y compras; el progreso del mapa es compartido.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="station">
+          <h2 id="station">Station <span>33</span></h2>
+          <p class="notice"><strong>Station 33 es solo individual y, por ahora, requiere acceso autorizado de beta.</strong> Todavía no está abierto a todo el mundo.</p>
+          <p>Un nuevo mapa ambientado en una estación subterránea abandonada.</p>
+          <ul>
+            <li>Zonas por explorar: vestíbulo, consigna, cocheras, sala de máquinas y taller.</li>
+            <li>Electricidad que da acceso a instalaciones y máquinas.</li>
+            <li>Armas, secretos y sorpresas propios del mapa.</li>
+            <li>Protocolo 33: un desafío de evacuación que te permite intentar escapar a la superficie.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="mansion">
+          <h2 id="mansion">Burned <span>Mansion</span></h2>
+          <p>El mapa sigue disponible en individual y cooperativo, y llega renovado.</p>
+          <ul>
+            <li>Distribución y decoración revisadas, con texturas nuevas y una ambientación de mansión victoriana incendiada.</li>
+            <li>Detalles nuevos en el comedor, el salón y el búnker, con secretos y sorpresas.</li>
+            <li>Nuevas formas de conseguir equipamiento y reponer munición.</li>
+            <li>Secuencia cinematográfica renovada para el final nuclear.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="rings">
+          <h2 id="rings">Los <span>anillos</span></h2>
+          <p>Cuatro anillos que cambian cómo juegas, cada uno con sus propias máquinas, y que se ven en la mano de tu personaje. Están disponibles en individual, no en cooperativo.</p>
+          <ul>
+            <li><strong>Resurrección:</strong> te permite levantarte tras un golpe letal.</li>
+            <li><strong>Prestidigitación:</strong> acelera las recargas.</li>
+            <li><strong>Armadura:</strong> aumenta tu vida máxima.</li>
+            <li><strong>Tiro doble:</strong> aumenta la cadencia y el daño de las armas.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="weapons">
+          <h2 id="weapons">Armas y <span>combate</span></h2>
+          <ul>
+            <li>Arsenal ampliado y actualizado, con la Vector, la PPSh-41 y el Barrett.</li>
+            <li>Station 33 incluye la <span lang="ru">ФАКЕЛ-33</span> y una versión del rifle pesado presentada como PTRS-41.</li>
+            <li>Cofres con código para conseguir armas.</li>
+            <li>Mejoras en modelos, agarres, recargas y sonidos, y ahora puedes inspeccionar tus armas.</li>
+            <li>Calentamiento de armas con fuego sostenido: tiene efectos visuales y consecuencias en su manejo.</li>
+            <li>Cuchillo renovado, con ataque rápido que no ocupa una ranura de arma.</li>
+            <li>Ajustes en la Mystery Box y en la obtención de armas especiales.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="zombies">
+          <h2 id="zombies">Zombis <span>más vivos</span></h2>
+          <ul>
+            <li>Mejoras en movimiento, navegación y animaciones de ataque.</li>
+            <li>Trepan por las ventanas y reaccionan a los impactos.</li>
+            <li>Efectos de sangre y muertes específicas según el arma.</li>
+            <li>Aspectos adaptados a cada mapa; los gorros y cascos pueden desprenderse.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="controls">
+          <h2 id="controls">Controles e <span>interfaz</span></h2>
+          <ul>
+            <li>Posturas de pie, agachado y tumbado, en individual y cooperativo.</li>
+            <li>Soporte de mando con el mapeo estándar del navegador, navegación por menús y ajustes de sensibilidad y zonas muertas. La compatibilidad puede variar según tu mando y tu navegador.</li>
+            <li>Avisos de interacción renovados, que además se pueden pulsar en pantallas táctiles.</li>
+            <li>Selector de mapas actualizado y mejoras en el HUD, las estadísticas y la pantalla de derrota.</li>
+            <li>Ajustes de audio, sensibilidad, campo de visión y calidad gráfica.</li>
+            <li>Interfaz del juego en español, inglés y catalán.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="sound">
+          <h2 id="sound">Sonido y <span>rendimiento</span></h2>
+          <ul>
+            <li>Música y ambientes propios de cada mapa, sonidos ambientales y transiciones entre rondas.</li>
+            <li>Audio direccional para localizar a los zombis por el sonido.</li>
+            <li>Mejoras en iluminación, efectos, decoración y rendimiento.</li>
+            <li>Calidad gráfica configurable y resolución dinámica.</li>
+          </ul>
+        </section>
+
+        <p class="letter-close">A por la siguiente ronda.</p>
+        <p>Gracias a todos los que habéis probado Zeroed y nos habéis ayudado a mejorarlo. Si quieres enterarte de lo próximo, déjanos tu email en la <a href="/#novedades">sección de novedades</a>.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <span>© <span id="year">2026</span> ZEROED · BIEL40</span>
+    <a href="/">Portada</a>
+    <a href="/#novedades">Novedades</a>
+    <a href="/privacy.html">Privacidad</a>
+    <a href="mailto:biel40aws@gmail.com">Contacto ↗</a>
+  </footer>
+  <script type="module" src="/src/agradecimientos.ts"></script>
+</body>
+</html>
